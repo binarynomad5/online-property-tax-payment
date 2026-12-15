@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f8">
+    <meta name="description" content="A demonstration property tax payment portal.">
+    <title>Property tax payments | CivicPay demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="demo-banner" role="note">
+      <span class="demo-dot" aria-hidden="true"></span>
+      Demonstration only — no real tax records or payments
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="CivicPay demo home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <path d="M4 17 20 6l16 11v18H4z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M12 33V20h16v13M17 25h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>CivicPay</strong><small>PROPERTY TAX PORTAL</small></span>
+      </a>
+      <nav class="header-links" aria-label="Support">
+        <span class="secure-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8V6a5 5 0 0 1 10 0v2m-11 0h12v10H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Secure demo</span>
+        <a href="#help">Need help?</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> LOCAL PROPERTY TAX</p>
+          <h1 id="page-title">A simpler way to<br><span>pay property tax.</span></h1>
+          <p class="intro-text">Look up your property, review your balance, and follow the steps to make a payment.</p>
+          <div class="trust-note">
+            <span class="trust-icon" aria-hidden="true">✓</span>
+            <span>Clear totals. No surprises.<br><small>Your payment details are never collected in this demo.</small></span>
+          </div>
+        </div>
+        <aside class="due-card" aria-label="Payment reminder">
+          <div class="due-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <p class="due-label">PLAN AHEAD</p>
+          <p class="due-title">Keep your property<br>taxes up to date.</p>
+          <p class="due-copy">Check your balance and due dates in one place. This sample account is for demonstration only.</p>
+          <a href="#lookup">Look up a property <span aria-hidden="true">↓</span></a>
+        </aside>
+      </section>
+
+      <section class="payment-panel" aria-labelledby="payment-title">
+        <div class="panel-top">
+          <div>
+            <p class="section-kicker">ONLINE PAYMENT</p>
+            <h2 id="payment-title">Pay your property tax</h2>
+          </div>
+          <span class="demo-chip"><span aria-hidden="true"></span> DEMO ACCOUNT</span>
+        </div>
+
+        <ol class="steps" aria-label="Payment steps">
+          <li class="step is-current" aria-current="step"><span>1</span><strong>Find property</strong></li>
+          <li class="step" id="step-review"><span>2</span><strong>Review balance</strong></li>
+          <li class="step" id="step-confirm"><span>3</span><strong>Confirmation</strong></li>
+        </ol>
+
+        <form id="lookup-form" novalidate>
+          <fieldset class="lookup-fields">
+            <legend>Enter your property details</legend>
+            <p class="field-hint">Use the sample details below to explore the demo.</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="property-id">Property account number</label>
+                <input id="property-id" name="property-id" type="text" autocomplete="off" placeholder="e.g. DEMO-2048" aria-describedby="property-hint property-error">
+                <small id="property-hint">Find this on your property tax notice.</small>
+                <small id="property-error" class="field-error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="postal-code">Postal code</label>
+                <input id="postal-code" name="postal-code" type="text" autocomplete="postal-code" placeholder="e.g. 00000" inputmode="numeric" aria-describedby="postal-error">
+                <small class="field-spacer" aria-hidden="true">&nbsp;</small>
+                <small id="postal-error" class="field-error" aria-live="polite"></small>
+              </div>
+            </div>
+            <button class="button button-primary" type="submit">Find my property <span aria-hidden="true">→</span></button>
+            <p class="privacy-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8V6a5 5 0 0 1 10 0v2m-11 0h12v10H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> This demo uses sample data only. Do not enter real personal information.</p>
+          </fieldset>
+        </form>
+
+        <section id="account-result" class="result-card" aria-live="polite" aria-labelledby="account-heading" hidden>
+          <div class="result-heading">
+            <div>
+              <p class="section-kicker">PROPERTY FOUND</p>
+              <h3 id="account-heading">Sample property</h3>
+            </div>
+            <span class="status-pill"><span aria-hidden="true"></span> Balance due</span>
+          </div>
+          <dl class="property-details">
+            <div><dt>Account number</dt><dd id="result-account"></dd></div>
+            <div><dt>Property address</dt><dd id="result-address"></dd></div>
+            <div><dt>Tax year</dt><dd>2026</dd></div>
+          </dl>
+          <div class="balance-row">
+            <span>Outstanding balance</span>
+            <strong id="result-balance"></strong>
+          </div>
+          <p class="result-disclaimer">Amounts and dates are fictional examples and do not reflect a real tax account.</p>
+          <button class="button button-primary" id="pay-button" type="button">Continue to payment review <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section id="review-panel" class="result-card review-card" aria-live="polite" aria-labelledby="review-heading" hidden>
+          <div class="result-heading">
+            <div><p class="section-kicker">PAYMENT REVIEW</p><h3 id="review-heading">Check before continuing</h3></div>
+          </div>
+          <div class="review-total"><span>Demo payment amount</span><strong id="review-amount"></strong></div>
+          <p class="review-copy">In a live service, you would now be redirected to the government’s approved payment provider. This demo will not request or process payment details.</p>
+          <div class="button-row">
+            <button class="button button-secondary" id="back-button" type="button">Back</button>
+            <button class="button button-primary" id="confirm-button" type="button">Simulate confirmation <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section id="confirmation-panel" class="result-card confirmation-card" aria-live="polite" aria-labelledby="confirmation-heading" hidden>
+          <div class="confirmation-icon" aria-hidden="true">✓</div>
+          <p class="section-kicker">DEMO COMPLETE</p>
+          <h3 id="confirmation-heading" tabindex="-1">Confirmation simulated</h3>
+          <p class="confirmation-copy">No payment was made. This receipt is only a demonstration and is not proof of tax payment.</p>
+          <dl class="receipt-details">
+            <div><dt>Sample account</dt><dd id="receipt-account"></dd></div>
+            <div><dt>Demo reference</dt><dd id="receipt-reference"></dd></div>
+            <div><dt>Amount shown</dt><dd id="receipt-amount"></dd></div>
+          </dl>
+          <button class="button button-secondary" id="start-over-button" type="button">Start over</button>
+        </section>
+      </section>
+
+      <section class="help-strip" id="help" aria-labelledby="help-title">
+        <div class="help-icon" aria-hidden="true">?</div>
+        <div><h2 id="help-title">Need a hand?</h2><p>This is a sample portal. For real property tax questions, contact your local tax office directly.</p></div>
+        <a href="#help">Contact your local office <span aria-hidden="true">→</span></a>
+      </section>
+
+      <p class="standards-note">This demonstration is not affiliated with a government agency and is not approved for real tax payments.</p>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#">CivicPay <span>DEMO</span></a>
+      <p>© 2026 CivicPay demo · Sample experience only</p>
+      <nav aria-label="Footer"><a href="#help">Help</a><a href="#main">Accessibility</a></nav>
+    </footer>
+  </body>
+</html>
